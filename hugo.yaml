@@ -50,6 +50,7 @@ services:
   rss:
     # Set limit to -1 to generate an unlimited number of items per feed.
     limit: 100
+    rssuri: "rss.xml"
 
 markup:
   highlight:
@@ -76,3 +77,8 @@ minify:
   # preserves indentation (like in code blocks) in RSS posts
   disableXML: true
   minifyOutput: true
+
+outputFormats:
+  RSS:
+    mediaType: application/rss+xml
+    baseName: rss

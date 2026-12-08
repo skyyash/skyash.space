@@ -33,7 +33,7 @@
     />
     <meta name="twitter:image" content="{{ .Site.BaseURL }}og-image.png" />
 
-    <link rel="alternate" type="application/rss+xml" title="RSS Feed for {{ .Site.Title }}." href="/index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="RSS Feed for {{ .Site.Title }}." href="/rss.xml" />
 
     {{ with resources.Get "css/global.css" | minify | fingerprint }}
     <link rel="stylesheet" type="text/css" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" />
@@ -45,13 +45,13 @@
   <body>
     <main>
       <nav>
-         {{/*  <div style="display: flex; gap: 1.5em">
+         <div style="display: flex; gap: 1.5em">
           <a href="/"> Home </a>
         </div>
 
         <div style="display: flex; gap: 1.5em">
-          <a href="/writing"> Writing </a>
-        </div>  */}}
+          <a href="/posts"> Posts </a>
+        </div>
       </nav>
 
       <div>{{ block "main" .}} {{ end }}</div>

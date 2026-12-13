@@ -13,7 +13,7 @@
 
 :root {
   --theme: #d23e2c;
-  --bg: #fbfaf8;
+  --bg: #d9eef8; /* sky colour sampled from og-image-bg.png */
   --color: #444444;
   --base-font-size: 16px;
   --spacing: calc(1.1 * var(--base-font-size));

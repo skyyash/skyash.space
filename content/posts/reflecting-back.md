@@ -1,7 +1,7 @@
 ---
 title: Reflecting back
 # description: my story...
-description: years in review.
+description: years in review...
 date: 2026-12-11
 ---
 

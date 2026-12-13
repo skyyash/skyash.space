@@ -1,0 +1,37 @@
+{{/* 1200x630 OG image. One 80px margin: title, description and domain share the
+     left edge; the clouds in og-image-bg have the right column to themselves. */}}
+{{ $bg := resources.Get "images/og-image-bg.png" }}
+{{ $bold := resources.Get "fonts/Inter-Bold.ttf" }}
+{{ $italic := resources.Get "fonts/Inter-Italic.ttf" }}
+{{ $title := .Title | default .Site.Title }}
+{{ $desc := .Description | default .Site.Params.description }}
+{{ $host := (urls.Parse .Site.BaseURL).Host }}
+
+{{ $size := 96 }}
+{{ if gt (len $title) 48 }}
+  {{ $size = 60 }}
+{{ else if gt (len $title) 26 }}
+  {{ $size = 76 }}
+{{ end }}
+
+{{/* images.Text wraps 20px before the canvas edge, so draw on an 800px crop
+     to keep text clear of the clouds, then lay it back over the full background. */}}
+{{ $text := $bg.Crop "800x630 TopLeft" }}
+
+{{/* "bottom" pins the last baseline, so long titles grow upward. */}}
+{{ $text = $text.Filter (images.Text $title (dict
+  "color" "#d23e2c" "font" $bold "size" $size
+  "linespacing" (div $size 8)
+  "x" 80 "y" 380 "aligny" "bottom")) }}
+
+{{ with $desc }}
+  {{ $text = $text.Filter (images.Text (truncate 85 . | plainify | htmlUnescape) (dict
+    "color" "#444444" "font" $italic "size" 32 "linespacing" 8
+    "x" 80 "y" 412)) }}
+{{ end }}
+
+{{ $text = $text.Filter (images.Text $host (dict
+  "color" "#222222" "font" $bold "size" 28
+  "x" 80 "y" 550 "aligny" "bottom")) }}
+
+{{ return $bg.Filter (images.Overlay $text 0 0) }}

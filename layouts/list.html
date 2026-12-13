@@ -3,15 +3,12 @@
 
 {{ .Content }}
 
-<br />
-
 <div>
-  coming soon!
-  {{/*  {{ range .RegularPages }}
+  {{ range .RegularPages }}
   <div class="page-item">
     <a href="{{ .RelPermalink }}">{{ .Title }}</a>
     <aside>{{ .Description }}</aside>
   </div>
-  {{ end }}  */}}
+  {{ end }}
 </div>
 {{ end }}

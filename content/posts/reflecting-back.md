@@ -2,7 +2,7 @@
 title: Reflecting back
 # description: my story...
 description: years in review...
-date: 2026-12-11
+date: 2026-12-13
 ---
 
 When I was a kid, I used to get excited about visiting my relatives. No... not to meet them but to play with their computer. I was intrigued by gadgets. I vividly remember that my cousin had a [Sony PSP](https://en.wikipedia.org/wiki/PlayStation_Portable). That thing was so beautiful that I insisted him to give it to me. Later, my mom scolded me for doing this :(
